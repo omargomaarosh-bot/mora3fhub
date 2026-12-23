@@ -19,20 +19,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Extract project
-        run: |
-          mkdir extracted
-          unzip -o app.zip -d extracted
-          if [ -d extracted/app ]; then
-            cp -r extracted/app .
-          elif [ -d extracted/src ]; then
-            cp -r extracted app
-          else
-            echo "Project structure not found"
-            find extracted -maxdepth 3 -type f
-            exit 1
-          fi
+          - name: Extract app.zip if present
+  run: |
+    if [ -f app.zip ]; then
+      unzip -o app.zip -d .
+    else
+      echo "app.zip not found, skipping extract"
+    fi
+          
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
